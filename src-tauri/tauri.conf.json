@@ -1,0 +1,74 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "PO2NFORCE",
+  "version": "0.1.0",
+  "identifier": "dev.personal.po2nforce",
+  "build": {
+    "beforeDevCommand": "npm run dev",
+    "devUrl": "http://localhost:1420",
+    "beforeBuildCommand": "npm run build",
+    "frontendDist": "../dist"
+  },
+  "app": {
+    "withGlobalTauri": false,
+    "windows": [
+      {
+        "label": "dashboard",
+        "title": "PO2NFORCE — 대시보드",
+        "url": "index.html",
+        "width": 1180,
+        "height": 780,
+        "minWidth": 900,
+        "minHeight": 600,
+        "visible": true,
+        "center": true
+      },
+      {
+        "label": "overlay",
+        "title": "PO2NFORCE Overlay",
+        "url": "index.html",
+        "width": 460,
+        "height": 560,
+        "visible": false,
+        "transparent": true,
+        "decorations": false,
+        "alwaysOnTop": true,
+        "skipTaskbar": true,
+        "resizable": false,
+        "shadow": false,
+        "focus": false
+      },
+      {
+        "label": "settings",
+        "title": "PO2NFORCE — 설정",
+        "url": "index.html",
+        "width": 760,
+        "height": 760,
+        "visible": false,
+        "center": true
+      }
+    ],
+    "security": {
+      "csp": null
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": ["nsis"],
+    "icon": [
+      "icons/32x32.png",
+      "icons/128x128.png",
+      "icons/128x128@2x.png",
+      "icons/icon.icns",
+      "icons/icon.ico"
+    ],
+    "resources": {
+      "../config/": "config/",
+      "../data/": "data/",
+      "../rules/": "rules/",
+      "../meta/": "meta/",
+      "../craft/": "craft/",
+      "../tools/collectors/": "tools/collectors/"
+    }
+  }
+}

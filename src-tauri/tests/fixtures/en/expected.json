@@ -1,0 +1,164 @@
+{
+  "_comment": "골든 테스트 기대값. 키가 있는 필드만 비교한다 (부분 일치). _로 시작하는 키는 테스트가 계산하는 파생 값. 샘플 출처: Exiled Exchange 2 renderer/specs/Parser/items.ts (MIT) + docs/PLANNING.md 부록 A",
+  "RareItem": {
+    "rarity": "Rare", "category": "Bow", "baseRef": "Rider Bow", "name": "Oblivion Strike", "itemLevel": 80,
+    "prefixCount": 3, "suffixCount": 1, "openPrefixes": 0, "openSuffixes": 2,
+    "requirements": { "level": 51, "dex": 103 },
+    "properties": { "physicalDamage": 48.5, "elementalDamage": 86, "critChance": 5, "attacksPerSecond": 1.2 },
+    "flags": { "hasAdvanced": true, "corrupted": false },
+    "_tiers": [4, 5, 8, 1],
+    "_tradeIds": ["explicit.stat_3336890334"]
+  },
+  "MagicItem": {
+    "rarity": "Magic", "category": "Two Hand Mace", "baseRef": "Temple Maul", "baseType": "Temple Maul", "itemLevel": 32,
+    "prefixCount": 1, "suffixCount": 1, "openPrefixes": 0, "openSuffixes": 0,
+    "requirements": { "level": 28, "str": 57 },
+    "properties": { "physicalDamage": 53.5, "elementalDamage": 25.5 }
+  },
+  "NormalItem": {
+    "rarity": "Normal", "category": "Helmet", "baseRef": "Divine Crown", "quality": 9, "itemLevel": 81,
+    "properties": { "armour": 174, "energyShield": 60 },
+    "requirements": { "level": 75, "str": 67, "int": 67 },
+    "_modCount": 0
+  },
+  "UniqueItem": {
+    "rarity": "Unique", "name": "The Eternal Spark", "baseRef": "Crystal Focus", "category": "Focus", "itemLevel": 81,
+    "properties": { "energyShield": 44 },
+    "requirements": { "level": 26, "int": 43 },
+    "_modCount": 0, "_uniqueCount": 5
+  },
+  "RareWithImplicit": {
+    "rarity": "Rare", "category": "Ring", "baseRef": "Prismatic Ring", "itemLevel": 79,
+    "prefixCount": 1, "suffixCount": 3, "openPrefixes": 2, "openSuffixes": 0,
+    "requirements": { "level": 45 },
+    "_implicitCount": 1, "_tiers": [3, 7, 3, 7]
+  },
+  "HighDamageRareItem": {
+    "rarity": "Rare", "category": "Crossbow", "baseRef": "Siege Crossbow", "quality": 29, "itemLevel": 82, "sockets": 2,
+    "properties": { "physicalDamage": 728.5, "attacksPerSecond": 2.07, "reloadTime": 0.6, "physicalDps": 1508 },
+    "requirements": { "level": 79, "str": 89, "dex": 89 },
+    "prefixCount": 3, "suffixCount": 3,
+    "flags": { "fractured": true, "desecrated": true },
+    "_implicitCount": 1, "_runeCount": 1
+  },
+  "ArmourHighValueRareItem": {
+    "rarity": "Rare", "category": "Body Armour", "baseRef": "Soldier Cuirass", "quality": 20, "itemLevel": 80, "sockets": 3,
+    "properties": { "armour": 3075 },
+    "requirements": { "level": 65, "str": 121 },
+    "prefixCount": 3, "suffixCount": 3, "note": "~b/o 10 divine",
+    "flags": { "desecrated": true }
+  },
+  "WandRareItem": {
+    "rarity": "Rare", "category": "Wand", "baseRef": "Withered Wand", "itemLevel": 82,
+    "requirements": { "level": 90, "int": 125 },
+    "grantedSkills": ["Level 20 Chaos Bolt"],
+    "prefixCount": 2, "suffixCount": 2, "openPrefixes": 1, "openSuffixes": 1, "note": "~b/o 5 exalted"
+  },
+  "NormalShield": {
+    "rarity": "Normal", "category": "Shield", "baseRef": "Polished Targe", "itemLevel": 54,
+    "properties": { "block": 25, "armour": 71, "evasion": 64 },
+    "requirements": { "level": 54, "str": 42, "dex": 42 }
+  },
+  "TwoImplicitItem": {
+    "rarity": "Rare", "category": "Belt", "baseRef": "Ornate Belt", "itemLevel": 80,
+    "prefixCount": 2, "suffixCount": 3, "_implicitCount": 2
+  },
+  "TwoLineOneImplicitItem": {
+    "rarity": "Rare", "category": "Tablet", "baseType": "Delirium Precursor Tablet", "itemLevel": 84,
+    "prefixCount": 2, "suffixCount": 2, "_implicitCount": 1,
+    "flags": { "corrupted": true }, "note": "~b/o 1 exalted"
+  },
+  "RareMap": {
+    "rarity": "Rare", "category": "Map", "itemLevel": 80,
+    "properties": { "waystoneTier": 14 },
+    "prefixCount": 2, "suffixCount": 2
+  },
+  "RareMapFakeAllProps": {
+    "rarity": "Rare", "category": "Map", "itemLevel": 79,
+    "properties": { "waystoneTier": 16 },
+    "prefixCount": 3, "suffixCount": 3,
+    "flags": { "corrupted": true }
+  },
+  "FracturedItem": {
+    "rarity": "Rare", "category": "Bow", "baseRef": "Obliterator Bow", "quality": 25, "itemLevel": 81,
+    "properties": { "physicalDamage": 543, "critChance": 9.4, "attacksPerSecond": 1.15 },
+    "requirements": { "level": 78, "dex": 163 },
+    "prefixCount": 3, "suffixCount": 3,
+    "flags": { "fractured": true }, "_implicitCount": 1, "_runeCount": 1
+  },
+  "FracturedItemNoModMarked": {
+    "rarity": "Rare", "category": "Bow", "baseRef": "Obliterator Bow",
+    "prefixCount": 3, "suffixCount": 3,
+    "flags": { "fractured": true }
+  },
+  "BowThreeAugments": {
+    "rarity": "Rare", "category": "Bow", "baseRef": "Obliterator Bow", "quality": 20, "sockets": 3,
+    "prefixCount": 3, "suffixCount": 3,
+    "flags": { "corrupted": true, "desecrated": true },
+    "_runeCount": 2, "_implicitCount": 1
+  },
+  "ItemAllTheModifierTypes": {
+    "rarity": "Rare", "category": "Crossbow", "baseRef": "Gemini Crossbow", "quality": 20, "sockets": 2,
+    "prefixCount": 3, "suffixCount": 3,
+    "grantedSkills": ["Level 18 Cackling Companions"],
+    "flags": { "corrupted": true, "fractured": true, "desecrated": true },
+    "_runeCount": 2, "_enchantCount": 1, "_implicitCount": 1
+  },
+  "NewExplicitTypeDefinitions": {
+    "rarity": "Rare", "category": "Amulet", "baseRef": "Gold Amulet", "itemLevel": 81,
+    "prefixCount": 3, "suffixCount": 3,
+    "flags": { "fractured": true, "desecrated": true },
+    "_enchantCount": 1, "_implicitCount": 1
+  },
+  "SpectreIncSpirit": {
+    "rarity": "Rare", "category": "Sceptre", "baseRef": "Shrine Sceptre", "itemLevel": 79, "sockets": 1,
+    "properties": { "spirit": 152 },
+    "requirements": { "level": 72, "str": 39, "int": 98 },
+    "prefixCount": 3, "suffixCount": 3
+  },
+  "CharmQuality": {
+    "rarity": "Magic", "category": "Charm", "quality": 14, "itemLevel": 80,
+    "prefixCount": 1, "suffixCount": 1, "_implicitCount": 1
+  },
+  "UnidentifiedBase": {
+    "rarity": "Rare", "category": "Wand", "baseRef": "Volatile Wand", "name": null, "itemLevel": 69,
+    "requirements": { "int": 113 },
+    "flags": { "unidentified": true }
+  },
+  "UnidentifiedTier": {
+    "rarity": "Magic", "category": "Ring", "baseRef": "Sapphire Ring", "itemLevel": 54,
+    "flags": { "unidentified": true }, "_implicitCount": 1
+  },
+  "RequiresOneAttribute": {
+    "rarity": "Rare", "category": "Boots", "baseRef": "Dunerunner Sandals", "itemLevel": 68,
+    "properties": { "energyShield": 58 },
+    "requirements": { "int": 78 },
+    "flags": { "unidentified": true }
+  },
+  "MetaSkillGem": {
+    "rarity": "Gem", "baseRef": "Mirage Archer", "sockets": 4,
+    "properties": { "gemLevel": 14 }
+  },
+  "UncutSkillGem": {
+    "rarity": "Currency"
+  },
+  "UncutSpiritGem": {
+    "rarity": "Currency"
+  },
+  "UncutSupportGem": {
+    "rarity": "Currency"
+  },
+  "PlanningBootsPlain": {
+    "rarity": "Rare", "category": "Boots", "name": "Gale Stride", "itemLevel": 82,
+    "properties": { "energyShield": 98 },
+    "requirements": { "level": 75, "int": 120 },
+    "flags": { "hasAdvanced": false },
+    "openAffixes": 2, "openPrefixes": null,
+    "_modCount": 4,
+    "_tradeIds": ["explicit.stat_2250533757", "explicit.stat_3372524247", "explicit.stat_4220027924", "explicit.stat_3299347043"]
+  },
+  "CurrencyDivine": {
+    "rarity": "Currency", "category": "Currency", "baseRef": "Divine Orb",
+    "properties": { "stackSize": 7, "stackMax": 40 }
+  }
+}

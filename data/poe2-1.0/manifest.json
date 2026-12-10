@@ -1,0 +1,86 @@
+{
+  "schema": 1,
+  "season": "poe2-1.0",
+  "builtAt": "2026-12-10T08:54:41.456Z",
+  "sources": {
+    "ee2": {
+      "repo": "Kvan7/Exiled-Exchange-2",
+      "ref": "TBD",
+      "commit": "cca30662bf31eaf38bd711e2ec1a6b899a06c40e",
+      "license": "MIT",
+      "local": "C:\\Users\\ms\\.gemini\\antigravity\\brain\\54dd6008-63b5-4cd5-b85a-da151d14984b\\scratch\\ee2"
+    },
+    "craftofexile": {
+      "base": "https://www.craftofexile.com",
+      "files": {
+        "data": {
+          "version": "1781640702",
+          "file": "coe/data.json"
+        },
+        "common": {
+          "version": "1780168551",
+          "file": "coe/common.json"
+        },
+        "prices": {
+          "version": "1783967583",
+          "file": "coe/prices.json"
+        },
+        "lang_en": {
+          "version": "1781532342",
+          "file": "coe/lang_en.json"
+        },
+        "lang_ko": {
+          "version": "unknown",
+          "file": "coe/lang_ko.json"
+        }
+      },
+      "fetchedAt": "2026-12-10T08:54:43.137Z",
+      "leagues": [
+        "Return of the Ancients",
+        "Fate of the Vaal",
+        "Rise of the Abyssal"
+      ]
+    }
+  },
+  "outputs": {
+    "client_strings.en.json": {
+      "bytes": 6623,
+      "sha256": "7048365b787f583ae170a6504584b0657e7faec4ffcfe9fe9f0cda07aa6d97ef"
+    },
+    "client_strings.ko.json": {
+      "bytes": 6925,
+      "sha256": "27a54ad599c0fa8d287fa6d08ca3b4eb867f42811f04c2171f314eda2f63446a"
+    },
+    "bases.json": {
+      "bytes": 764210,
+      "sha256": "6b7c71534439e96f74c6c6060754d04142187c79afd8aa21ddb8d2c361836bdf"
+    },
+    "stats.json": {
+      "bytes": 1116258,
+      "sha256": "450e10b93e283f494695b69c733631971fe8e0eef8251db8a4d7b1f513d66f39"
+    },
+    "coe/data.json": {
+      "bytes": 3071585,
+      "sha256": "f4db769fc31b502f678a82faa4a83e6327b94771f56c1bdfc8d505748105c7c7"
+    },
+    "coe/common.json": {
+      "bytes": 123626,
+      "sha256": "49ef4fefee5f0c2c3fa037c591de7143d9f3f44ab69dc14324bd0c8737c0ce85"
+    },
+    "coe/prices.json": {
+      "bytes": 28300,
+      "sha256": "efa10dcf05112a1c31592952a406a786b383aff49e9c472e1c649df24a168880"
+    },
+    "coe/lang_en.json": {
+      "bytes": 137399,
+      "sha256": "2a46bbb5039787449f05f0d04c5ea65baca62cc3ae635c405f60a3a6ffe00837"
+    },
+    "coe/lang_ko.json": {
+      "bytes": 144726,
+      "sha256": "a1ce907f1ed81d8c4e1d11c5f28ca4c65286196c3fcb2eb1dc85b0b799964909"
+    }
+  },
+  "warnings": [
+    "gamedata.ee2_ref 가 TBD → EE2 기본 브랜치(main) 사용. 1.0 대응 커밋으로 고정 필요 (§17.5 #5)"
+  ]
+}

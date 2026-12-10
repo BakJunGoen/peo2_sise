@@ -1,0 +1,36 @@
+{
+  "name": "po2nforce",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "PoE2 아이템 분석 · 시세 · 강화 가이드 오버레이 (개인용)",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "tauri": "tauri",
+    "data:build": "node tools/data-builder/build.mjs",
+    "data:build:offline": "node tools/data-builder/build.mjs --offline"
+  },
+  "dependencies": {
+    "@tauri-apps/api": "^2.1.1",
+    "@tauri-apps/plugin-opener": "^2.2.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "recharts": "^3.11.3",
+    "zustand": "^5.0.1"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.0.0",
+    "@tauri-apps/cli": "^2.1.0",
+    "@types/react": "^18.3.12",
+    "@types/react-dom": "^18.3.1",
+    "@vitejs/plugin-react": "^6.3.1",
+    "tailwindcss": "^4.0.0",
+    "typescript": "^5.6.3",
+    "vite": "^8.4.2",
+    "vitest": "^5.1.2"
+  }
+}

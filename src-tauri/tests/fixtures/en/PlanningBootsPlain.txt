@@ -1,0 +1,15 @@
+Item Class: Boots
+Rarity: Rare
+Gale Stride
+Expert Shaman Sandals
+--------
+Energy Shield: 98 (augmented)
+--------
+Requires: Level 75, 120 Int
+--------
+Item Level: 82
+--------
+30% increased Movement Speed
++41% to Fire Resistance
++38% to Cold Resistance
++87 to maximum Life

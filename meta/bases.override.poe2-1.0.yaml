@@ -1,0 +1,13 @@
+# =============================================================================
+# 메타 베이스 직접 관리 표 (docs/PLANNING.md §F3-a)
+# - 자동 결과(poe.ninja 빌드 집계, %APPDATA%/po2nforce/meta/bases.poe2-1.0.json)를 고치거나
+#   빈 곳(리그 첫날 등 표본이 적을 때)을 채울 때만 쓴다.
+# - 키 = 아이템 분류 (EE2 category: Boots, Gloves, Helmet, Body Armour, Ring, Amulet, Belt, Bow, Wand …)
+# - base = 영어 베이스 이름 (EE2 refName), grade = S | A | B
+# - 1.0 출시 후 실제 데이터를 보고 채운다. 아래는 형식 예시 (주석 처리).
+# =============================================================================
+slots: {}
+#  Boots:
+#    - base: "Wrapped Sandals"
+#      grade: A
+#      note: "예시 — 1.0 데이터 확인 후 수정"

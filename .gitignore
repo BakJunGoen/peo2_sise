@@ -1,0 +1,19 @@
+# 환경변수 (비밀값 포함)
+.env
+.env.*
+!.env.example
+
+# 빌드 산출물
+node_modules/
+dist/
+src-tauri/target/
+src-tauri/gen/schemas/
+target/
+
+# data-builder 중간 산출물 (원본 다운로드 캐시)
+tools/data-builder/.cache/
+
+# 로그 / OS
+*.log
+.DS_Store
+Thumbs.db

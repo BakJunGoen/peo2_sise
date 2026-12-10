@@ -1,0 +1,33 @@
+{
+  "_comment": "한국어 골든 테스트. EE2 영어 샘플을 EE2 ko 사전(client_strings, stats, items)으로 옮긴 형식 예시. 실제 1.0 한국어 클라이언트 샘플로 교체/추가 필요 (§17.5 #7)",
+  "KoRareRingAdvanced": {
+    "lang": "ko", "rarity": "Rare", "category": "Ring", "baseRef": "Prismatic Ring", "name": "룬 고리", "itemLevel": 79,
+    "prefixCount": 1, "suffixCount": 3, "openPrefixes": 2, "openSuffixes": 0,
+    "requirements": { "level": 45 },
+    "_implicitCount": 1, "_tiers": [3, 7, 3, 7]
+  },
+  "KoBootsPlain": {
+    "lang": "ko", "rarity": "Rare", "category": "Boots", "baseRef": "Wrapped Sandals", "name": "질풍 걸음", "itemLevel": 82,
+    "properties": { "energyShield": 98 },
+    "requirements": { "level": 75, "int": 120 },
+    "openAffixes": 2, "_modCount": 4,
+    "_tradeIds": ["explicit.stat_2250533757", "explicit.stat_3372524247", "explicit.stat_3299347043"]
+  },
+  "KoBowAdvanced": {
+    "lang": "ko", "rarity": "Rare", "category": "Bow", "baseRef": "Rider Bow", "itemLevel": 80,
+    "prefixCount": 3, "suffixCount": 1,
+    "requirements": { "level": 51, "dex": 103 },
+    "properties": { "physicalDamage": 48.5, "elementalDamage": 86, "critChance": 5, "attacksPerSecond": 1.2 },
+    "_tiers": [4, 5, 8, 1],
+    "_tradeIds": ["explicit.stat_3336890334"]
+  },
+  "KoCurrencyDivine": {
+    "lang": "ko", "rarity": "Currency", "category": "Currency", "baseRef": "Divine Orb",
+    "properties": { "stackSize": 7, "stackMax": 40 }
+  },
+  "KoUniqueFocus": {
+    "lang": "ko", "rarity": "Unique", "name": "영원한 불꽃", "baseRef": "Crystal Focus", "category": "Focus",
+    "properties": { "energyShield": 44 },
+    "_modCount": 0, "_uniqueCount": 3
+  }
+}

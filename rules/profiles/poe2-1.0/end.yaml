@@ -1,0 +1,140 @@
+# =============================================================================
+# End Game 프로필 (31일 이후) — docs/PLANNING.md §5
+# 시장: 완성형 아이템, 최상위 티어, 크래프팅 베이스. 분산까지 고려한 기대값 기준.
+# =============================================================================
+profile: end
+label_ko: "엔드 게임 (End)"
+description_ko: "T1 여러 줄, 메타 빌드 핵심 옵션, fractured T1, 메타 S 베이스 + 최상위 티어 ilvl 을 높게 칩니다. 고예산 강화."
+score_scale: 120
+default_stat_weight: 1
+open_affix_coef: 5
+top_tier_ilvl_points: 12
+base_grade_points: { S: 24, A: 12, B: 0 }
+
+stat_weights:
+  base_movement_velocity_+%: 7
+  base_maximum_life: 6
+  maximum_life_+%: 8
+  base_maximum_energy_shield: 7
+  local_energy_shield_+%: 8
+  base_fire_damage_resistance_%: 3
+  base_cold_damage_resistance_%: 3
+  base_lightning_damage_resistance_%: 3
+  base_resist_all_elements_%: 5
+  base_chaos_damage_resistance_%: 5
+  base_spirit: 7
+  spirit_+%: 7
+  spell_skill_gem_level_+: 10
+  projectile_skill_gem_level_+: 10
+  melee_skill_gem_level_+: 10
+  minion_skill_gem_level_+: 10
+  attack_skill_gem_level_+: 9
+  local_physical_damage_+%: 9
+  local_minimum_added_physical_damage: 8
+  local_minimum_added_fire_damage: 5
+  local_minimum_added_cold_damage: 5
+  local_minimum_added_lightning_damage: 5
+  local_attack_speed_+%: 8
+  base_cast_speed_+%: 8
+  spell_damage_+%: 7
+  local_critical_strike_chance: 7
+  base_critical_strike_multiplier_+: 7
+  critical_strike_chance_+%: 5
+  local_base_evasion_rating: 3
+  local_evasion_rating_+%: 5
+  local_base_physical_damage_reduction_rating: 3
+  local_physical_damage_reduction_rating_+%: 5
+  local_armour_and_evasion_and_energy_shield_+%: 5
+  additional_strength: 2
+  additional_dexterity: 2
+  additional_intelligence: 2
+  additional_all_attributes: 3
+  base_item_found_rarity_+%: 3
+  base_maximum_mana: 1.5
+  mana_regeneration_rate_+%: 1.5
+  light_radius_+%: 0
+  stun_threshold_+: 0.3
+  local_accuracy_rating: 1
+
+class_stat_weights:
+  Boots:
+    base_movement_velocity_+%: 10
+
+item_class_rules:
+  Boots:
+    - id: ms_boots_35
+      when: { stat: "base_movement_velocity_+%", min: 35 }
+      score: 15
+      reason_ko: "이속 35% 장화 (최상위)"
+  Wand:
+    - id: caster_levels
+      when: { stat: "spell_skill_gem_level_+", min: 5 }
+      score: 22
+      reason_ko: "주문 스킬 레벨 +5 이상"
+  Staff:
+    - id: staff_levels
+      when: { stat: "spell_skill_gem_level_+", min: 6 }
+      score: 22
+      reason_ko: "주문 스킬 레벨 +6 이상"
+  Bow:
+    - id: bow_proj_levels
+      when: { stat: "projectile_skill_gem_level_+", min: 5 }
+      score: 22
+      reason_ko: "투사체 스킬 레벨 +5 이상"
+  Crossbow:
+    - id: xbow_phys
+      when: { stat: "local_physical_damage_+%", min: 150 }
+      score: 15
+      reason_ko: "물리 피해 증가 150%+ 석궁"
+
+global_rules:
+  - id: tier1_two
+    when: { tier: 1, count: ">=2" }
+    score: 10
+    reason_ko: "T1 옵션 2개 이상"
+  - id: tier1_three
+    when: { tier: 1, count: ">=3" }
+    score: 12
+    reason_ko: "T1 옵션 3개 이상"
+  - id: fractured_t1
+    when: { fractured: true, tier: 1, count: ">=1" }
+    score: 8
+    reason_ko: "fractured + T1 (크래프팅 베이스 가치)"
+  - id: meta_base_top_ilvl
+    when: { base_grade: [S], top_tier_ilvl: true }
+    score: 10
+    reason_ko: "메타 S 베이스 + 최상위 티어 가능 ilvl"
+  - id: triple_res
+    when: { pseudo: "pseudo_total_elemental_resistance", min: 110 }
+    score: 8
+    reason_ko: "원소 저항 합 110%+"
+
+synergies:
+  - id: syn_crafting_base
+    when: { all: [ { tier: 2, count: ">=2" }, { open_prefix_or_suffix: ">=1" } ] }
+    score: 8
+    reason_ko: "T2 이상 2줄 + 빈 칸 → 강화 베이스"
+
+penalties:
+  - id: pen_corrupted_open
+    when: { corrupted: true, open_affixes: ">=1" }
+    score: 6
+    reason_ko: "타락했는데 빈 칸 → 못 채움"
+  - id: pen_low_ilvl
+    when: { ilvl: "<75", rarity: [rare, normal, magic] }
+    score: 10
+    reason_ko: "아이템 레벨 낮음 (엔드 게임 기준 미달)"
+  - id: pen_full_low_tier
+    when: { all: [ { affix_count: ">=6" }, { not: { tier: 2, count: ">=2" } } ] }
+    score: 8
+    reason_ko: "칸이 다 찼는데 고티어 옵션이 적음"
+  - id: pen_unknown_mods
+    when: { unknown_mods: ">=2" }
+    score: 3
+    reason_ko: "인식 못한 옵션 다수 (점수 부정확)"
+
+craft:
+  methods: [exalted, greater_exalted, perfect_exalted, essence, chaos, greater_chaos, perfect_chaos, annulment, omen_dextral_exaltation, omen_sinistral_exaltation, omen_greater_exaltation, omen_dextral_annulment, omen_sinistral_annulment, fracturing, desecration]
+  target_max_tier: 2
+  sell_bias: 0.3
+  max_loss_probability: 0.7

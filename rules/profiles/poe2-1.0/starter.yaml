@@ -1,0 +1,151 @@
+# =============================================================================
+# Starter 프로필 (리그 초반, 0~7일) — docs/PLANNING.md §5
+# 시장: 재화 부족, 기본 생존·이동 옵션 수요 폭발. 즉시 판매를 더 많이 추천.
+# stat 키는 EE2 stats.ndjson 의 id (예: base_maximum_life) 또는 trade2 id (explicit.stat_…)
+# =============================================================================
+profile: starter
+label_ko: "리그 초반 (Starter)"
+description_ko: "재화가 귀한 시기. 이동 속도·생명력·저항처럼 바로 쓰는 옵션을 높게 치고, 싸게 빨리 파는 쪽을 추천합니다."
+score_scale: 100
+default_stat_weight: 1.5
+open_affix_coef: 3
+top_tier_ilvl_points: 4
+base_grade_points: { S: 12, A: 6, B: 0 }
+
+stat_weights:
+  base_movement_velocity_+%: 10
+  base_maximum_life: 7
+  maximum_life_+%: 6
+  base_fire_damage_resistance_%: 4
+  base_cold_damage_resistance_%: 4
+  base_lightning_damage_resistance_%: 4
+  base_resist_all_elements_%: 6
+  base_chaos_damage_resistance_%: 3
+  base_spirit: 6
+  spell_skill_gem_level_+: 9
+  projectile_skill_gem_level_+: 9
+  melee_skill_gem_level_+: 9
+  minion_skill_gem_level_+: 9
+  attack_skill_gem_level_+: 8
+  local_physical_damage_+%: 7
+  local_minimum_added_physical_damage: 7
+  local_minimum_added_fire_damage: 5
+  local_minimum_added_cold_damage: 5
+  local_minimum_added_lightning_damage: 5
+  local_attack_speed_+%: 6
+  base_cast_speed_+%: 5
+  spell_damage_+%: 6
+  base_maximum_energy_shield: 5
+  local_energy_shield_+%: 5
+  local_base_evasion_rating: 3
+  local_evasion_rating_+%: 3
+  local_base_physical_damage_reduction_rating: 3
+  local_physical_damage_reduction_rating_+%: 3
+  additional_strength: 2.5
+  additional_dexterity: 2.5
+  additional_intelligence: 2.5
+  additional_all_attributes: 3
+  base_item_found_rarity_+%: 4
+  base_maximum_mana: 2
+  mana_regeneration_rate_+%: 2
+  light_radius_+%: 0
+  stun_threshold_+: 0.5
+  local_accuracy_rating: 1.5
+
+class_stat_weights:
+  Boots:
+    base_movement_velocity_+%: 14
+
+item_class_rules:
+  Boots:
+    - id: ms_boots
+      when: { stat: "base_movement_velocity_+%", min: 25 }
+      score: 30
+      reason_ko: "초반 이속 장화(25%+)는 수요가 매우 높음"
+    - id: ms_boots_low
+      when: { stat: "base_movement_velocity_+%", min: 15, max: 24 }
+      score: 12
+      reason_ko: "이속 장화 (15~24%)"
+    - id: ms_plus_res
+      when:
+        all:
+          - { stat: "base_movement_velocity_+%", min: 20 }
+          - { pseudo: "pseudo_total_elemental_resistance", min: 60 }
+      score: 15
+      reason_ko: "이속 + 저항 합 60% 이상"
+  Body Armour:
+    - id: chest_life
+      when: { stat: "base_maximum_life", min: 70 }
+      score: 10
+      reason_ko: "갑옷 생명력 70+"
+  Wand:
+    - id: caster_levels
+      when: { stat: "spell_skill_gem_level_+", min: 2 }
+      score: 20
+      reason_ko: "주문 스킬 레벨 +2 이상 (초반 캐스터 필수)"
+  Staff:
+    - id: staff_levels
+      when: { stat: "spell_skill_gem_level_+", min: 2 }
+      score: 20
+      reason_ko: "주문 스킬 레벨 +2 이상"
+  Sceptre:
+    - id: sceptre_spirit
+      when: { stat: "base_spirit", min: 30 }
+      score: 10
+      reason_ko: "셉터 Spirit 30+"
+  Bow:
+    - id: bow_proj_levels
+      when: { stat: "projectile_skill_gem_level_+", min: 2 }
+      score: 18
+      reason_ko: "투사체 스킬 레벨 +2 이상"
+  Amulet:
+    - id: amulet_spirit
+      when: { stat: "base_spirit", min: 25 }
+      score: 8
+      reason_ko: "목걸이 Spirit"
+
+global_rules:
+  - id: open_affix
+    when: { open_prefix_or_suffix: ">=1" }
+    score: 2
+    reason_ko: "빈 칸이 있음"
+  - id: tier1_any
+    when: { tier: 1, count: ">=1" }
+    score: 6
+    reason_ko: "T1 옵션 보유"
+  - id: life_and_res
+    when:
+      all:
+        - { stat: "base_maximum_life", min: 60 }
+        - { pseudo: "pseudo_total_elemental_resistance", min: 50 }
+    score: 12
+    reason_ko: "생명력 60+ & 저항 합 50%+ (초반 수요 높음)"
+  - id: triple_res
+    when: { pseudo: "pseudo_total_elemental_resistance", min: 90 }
+    score: 10
+    reason_ko: "원소 저항 합 90%+"
+
+synergies:
+  - id: syn_life_ms
+    when:
+      all:
+        - { stat: "base_movement_velocity_+%", min: 20 }
+        - { stat: "base_maximum_life", min: 50 }
+    score: 6
+    reason_ko: "이속 + 생명력 조합"
+
+penalties:
+  - id: pen_corrupted_open
+    when: { corrupted: true, open_affixes: ">=1" }
+    score: 4
+    reason_ko: "타락했는데 빈 칸 → 못 채움"
+  - id: pen_unknown_mods
+    when: { unknown_mods: ">=2" }
+    score: 3
+    reason_ko: "인식 못한 옵션 다수 (점수 부정확)"
+
+craft:
+  methods: [transmute, augment, regal, exalted, essence, alchemy]
+  target_max_tier: 4
+  sell_bias: 0.75
+  max_loss_probability: 0.5

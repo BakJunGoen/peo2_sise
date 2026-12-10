@@ -1,0 +1,151 @@
+# =============================================================================
+# Mid Game 프로필 (8~30일) — docs/PLANNING.md §5
+# 시장: 맵핑 효율, 저항 맞추기, 빌드 핵심 옵션. 기대 이익이 분명할 때만 강화.
+# =============================================================================
+profile: mid
+label_ko: "미드 게임 (Mid)"
+description_ko: "3중 저항, T1~T2 생명력/에너지 보호막, Spirit, 공격/시전 속도를 높게 칩니다. 중간 예산 강화."
+score_scale: 100
+default_stat_weight: 1.5
+open_affix_coef: 4
+top_tier_ilvl_points: 8
+base_grade_points: { S: 18, A: 9, B: 0 }
+
+stat_weights:
+  base_movement_velocity_+%: 8
+  base_maximum_life: 7
+  maximum_life_+%: 7
+  base_maximum_energy_shield: 7
+  local_energy_shield_+%: 7
+  base_fire_damage_resistance_%: 4
+  base_cold_damage_resistance_%: 4
+  base_lightning_damage_resistance_%: 4
+  base_resist_all_elements_%: 6
+  base_chaos_damage_resistance_%: 5
+  base_spirit: 7
+  spirit_+%: 6
+  spell_skill_gem_level_+: 9
+  projectile_skill_gem_level_+: 9
+  melee_skill_gem_level_+: 9
+  minion_skill_gem_level_+: 9
+  attack_skill_gem_level_+: 8
+  local_physical_damage_+%: 8
+  local_minimum_added_physical_damage: 7
+  local_minimum_added_fire_damage: 5
+  local_minimum_added_cold_damage: 5
+  local_minimum_added_lightning_damage: 5
+  local_attack_speed_+%: 7
+  base_cast_speed_+%: 7
+  spell_damage_+%: 6
+  local_critical_strike_chance: 6
+  base_critical_strike_multiplier_+: 5
+  critical_strike_chance_+%: 4
+  local_base_evasion_rating: 3
+  local_evasion_rating_+%: 4
+  local_base_physical_damage_reduction_rating: 3
+  local_physical_damage_reduction_rating_+%: 4
+  local_armour_and_evasion_and_energy_shield_+%: 4
+  additional_strength: 2.5
+  additional_dexterity: 2.5
+  additional_intelligence: 2.5
+  additional_all_attributes: 3
+  base_item_found_rarity_+%: 4
+  base_maximum_mana: 2
+  mana_regeneration_rate_+%: 2
+  light_radius_+%: 0
+  stun_threshold_+: 0.5
+  local_accuracy_rating: 1.5
+
+class_stat_weights:
+  Boots:
+    base_movement_velocity_+%: 12
+
+item_class_rules:
+  Boots:
+    - id: ms_boots_30
+      when: { stat: "base_movement_velocity_+%", min: 30 }
+      score: 18
+      reason_ko: "이속 30%+ 장화"
+    - id: ms_boots
+      when: { stat: "base_movement_velocity_+%", min: 25, max: 29 }
+      score: 10
+      reason_ko: "이속 25%+ 장화"
+  Body Armour:
+    - id: chest_es_t1
+      when: { all: [ { stat: "local_energy_shield_+%", min: 80 }, { stat: "base_maximum_energy_shield", min: 60 } ] }
+      score: 15
+      reason_ko: "고ES 갑옷 (ES% + 고정 ES)"
+  Wand:
+    - id: caster_levels
+      when: { stat: "spell_skill_gem_level_+", min: 3 }
+      score: 22
+      reason_ko: "주문 스킬 레벨 +3 이상"
+  Staff:
+    - id: staff_levels
+      when: { stat: "spell_skill_gem_level_+", min: 4 }
+      score: 22
+      reason_ko: "주문 스킬 레벨 +4 이상"
+  Bow:
+    - id: bow_proj_levels
+      when: { stat: "projectile_skill_gem_level_+", min: 3 }
+      score: 20
+      reason_ko: "투사체 스킬 레벨 +3 이상"
+  Amulet:
+    - id: amulet_spirit
+      when: { stat: "base_spirit", min: 30 }
+      score: 10
+      reason_ko: "목걸이 Spirit 30+"
+
+global_rules:
+  - id: open_affix
+    when: { open_prefix_or_suffix: ">=1" }
+    score: 3
+    reason_ko: "빈 칸이 있음"
+  - id: tier1_any
+    when: { tier: 1, count: ">=1" }
+    score: 6
+    reason_ko: "T1 옵션 보유"
+  - id: tier1_two
+    when: { tier: 1, count: ">=2" }
+    score: 8
+    reason_ko: "T1 옵션 2개 이상"
+  - id: triple_res
+    when: { pseudo: "pseudo_total_elemental_resistance", min: 100 }
+    score: 12
+    reason_ko: "원소 저항 합 100%+ (3중 저항)"
+  - id: life_and_res
+    when:
+      all:
+        - { stat: "base_maximum_life", min: 80 }
+        - { pseudo: "pseudo_total_elemental_resistance", min: 70 }
+    score: 10
+    reason_ko: "생명력 80+ & 저항 합 70%+"
+
+synergies:
+  - id: syn_life_ms
+    when:
+      all:
+        - { stat: "base_movement_velocity_+%", min: 25 }
+        - { stat: "base_maximum_life", min: 70 }
+    score: 6
+    reason_ko: "이속 + 생명력 조합"
+
+penalties:
+  - id: pen_corrupted_open
+    when: { corrupted: true, open_affixes: ">=1" }
+    score: 5
+    reason_ko: "타락했는데 빈 칸 → 못 채움"
+  - id: pen_low_ilvl
+    when: { ilvl: "<65", rarity: [rare, normal, magic] }
+    score: 6
+    reason_ko: "아이템 레벨 낮음 (고티어 불가)"
+  - id: pen_unknown_mods
+    when: { unknown_mods: ">=2" }
+    score: 3
+    reason_ko: "인식 못한 옵션 다수 (점수 부정확)"
+
+craft:
+  methods: [transmute, augment, regal, exalted, greater_exalted, essence, alchemy, chaos, annulment, omen_dextral_exaltation, omen_sinistral_exaltation]
+  target_max_tier: 3
+  sell_bias: 0.5
+  max_loss_probability: 0.6

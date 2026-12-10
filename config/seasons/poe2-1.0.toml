@@ -1,0 +1,277 @@
+# =============================================================================
+# PO2NFORCE 시즌 설정 — Path of Exile 2 · 1.0 (2026-12-11 출시)
+# =============================================================================
+# 이 파일 하나에 "시즌/패치마다 바뀌는 값"을 모은다. 코드에 하드코딩하지 않는다.
+#
+# 값 표기 규칙
+#   - "TBD"            : 아직 정해지지 않은 값. 앱은 이 값을 쓰지 않고 자동 탐지/대체값을 쓰며,
+#                        설정 상태 화면에 경고를 띄운다.
+#   - [meta].provisional : 0.x 시즌 기준 임시값. 1.0 출시 후 검증해서 목록에서 지운다.
+#
+# 우선순위 (높은 것이 이김)
+#   1. 환경변수  PO2N__<섹션>__<키>   예) PO2N__TRADE__LIMITS__MAX_REQUESTS_PER_CHECK=2
+#   2. 사용자 설정 (%APPDATA%/po2nforce/settings.json)
+#   3. 이 파일 (앱 밖 파일. 수정하면 앱이 자동으로 다시 읽음 — 재빌드 불필요)
+#   4. 코드 기본값 (src-tauri/src/config/defaults.rs)
+#
+# 1.0 출시 당일 할 일은 docs/PLANNING.md §17.5 체크리스트 참고.
+# =============================================================================
+
+[meta]
+schema = 1
+season_id = "poe2-1.0"
+game = "poe2"
+game_version = "1.0.0"            # 실제 클라이언트 버전 확인 후 1.0.x로 갱신
+updated_at = "2026-12-10"
+usage = "personal"                # 개인용 — 배포하지 않음 (docs/PLANNING.md §1.4)
+
+# 아직 정해지지 않은 키 (값이 "TBD"인 것) — 출시 후 채우고 여기서 지운다
+tbd = [
+  "league.trade_id",
+  "league.ninja_id",
+  "league.hardcore_trade_id",
+  "economy.types",
+  "gamedata.ee2_ref",
+  "craftofexile.expected_league",
+  "ninja_builds.league_url",
+]
+
+# 0.x 기준 임시값 — 1.0에서 검증 필요
+provisional = [
+  "league.start_at",
+  "trade.paths.exchange",
+  "trade.limits.fallback_rate_limit",
+  "currency_ids",
+  "gamedata.max_tier_ilvl_fallback",
+  "features",
+  "ninja_builds.paths",
+]
+
+# -----------------------------------------------------------------------------
+# 리그
+# -----------------------------------------------------------------------------
+[league]
+display_name = "Conquerors of Wraeclast"   # 공식 발표 기준 런칭 챌린지 리그 이름
+trade_id = "TBD"                           # 출시 후 /api/trade2/data/leagues 응답의 id
+hardcore_trade_id = "TBD"
+ninja_id = "TBD"                           # 출시 후 poe.ninja /poe2/api/economy/leagues 응답의 id
+
+# auto  : trade_id가 TBD이거나 목록에 없으면 API 목록에서 자동 선택
+#         (1) display_name과 일치하는 리그 → (2) exclude_patterns를 뺀 첫 리그 → (3) Standard
+# fixed : trade_id를 그대로 사용 (없으면 오류 표시)
+resolve = "auto"
+exclude_patterns = ["^Standard$", "^Hardcore$", "^HC ", "Hardcore", "Ruthless", "SSF", "\\(PL\\d+\\)$"]
+fallback_id = "Standard"
+
+# 리그 시작 시각 (UTC). 단계 자동 추천(Starter/Mid/End)에 사용.
+# 12/11 PST 13:00 출시를 가정한 임시값. 공식 시각 확인 후 수정.
+start_at = "2026-12-11T21:00:00Z"
+
+# -----------------------------------------------------------------------------
+# 리그 단계 (Starter / Mid / End) — 리그 시작 후 경과일 기준
+# -----------------------------------------------------------------------------
+[stage]
+starter_until_day = 7      # 0 ~ 7일   → Starter
+mid_until_day = 30         # 8 ~ 30일  → Mid,  31일~ → End
+default = "auto"           # auto | starter | mid | end
+
+# -----------------------------------------------------------------------------
+# 공통 HTTP
+# -----------------------------------------------------------------------------
+[http]
+app_name = "PO2NFORCE"
+user_agent_template = "{app_name}/{app_version} (contact: {contact})"
+user_agent_contact = ""        # 선택. 비우면 "{app_name}/{app_version}"만 사용
+timeout_ms = 8000
+
+# -----------------------------------------------------------------------------
+# 거래소 (pathofexile.com trade2)
+# 경로는 Exiled Exchange 2 (renderer/src/web/price-check/trade/pathofexile-trade.ts,
+# renderer/src/web/background/Leagues.ts) 기준.
+# -----------------------------------------------------------------------------
+[trade]
+realm = "poe2"
+
+[trade.hosts]                  # 클라이언트 언어별 거래소 호스트 (EE2 Config.ts poeWebApi 기준)
+default = "https://www.pathofexile.com"
+ko = "https://poe.kakaogames.com"
+en = "https://www.pathofexile.com"
+
+[trade.paths]
+search = "/api/trade2/search/{league}"
+fetch = "/api/trade2/fetch/{ids}?query={query_id}"
+exchange = "/api/trade2/exchange/{league}"     # 미검증 (provisional)
+data_leagues = "/api/trade2/data/leagues"
+data_stats = "/api/trade2/data/stats"
+data_items = "/api/trade2/data/items"
+data_static = "/api/trade2/data/static"
+data_filters = "/api/trade2/data/filters"
+web_search = "/trade2/search/{realm}/{league}/{query_id}"   # "거래소에서 열기" 버튼용
+
+[trade.limits]
+max_requests_per_check = 3     # 단축키 1회당 최대 검색 요청 수 (단계적 완화 포함)
+fetch_batch_size = 10          # fetch 1회당 결과 ID 수
+max_listings = 20              # 통계에 쓰는 최저가 매물 수
+cache_ttl_secs = 300           # 같은 쿼리 캐시
+data_cache_ttl_secs = 86400    # /data/* 캐시
+# 응답 헤더(X-Rate-Limit-*)를 못 읽었을 때만 쓰는 보수적 대체값 "요청수:초:페널티초"
+fallback_rate_limit = "5:10:60"
+
+# -----------------------------------------------------------------------------
+# 시세 검색 (느슨한 검색) 기본값
+# -----------------------------------------------------------------------------
+[price_check]
+stat_min_ratio = 0.85          # 1차 검색 수치 하한 = 현재 값 × 0.85
+relax_min_ratio = 0.80         # 완화 단계 하한
+max_stat_filters = 4
+min_results_before_relax = 10
+low_percentile = 0.25          # 보수적 예상가에 쓰는 분위
+outlier_method = "iqr"         # iqr | none
+dedupe_by_account = true
+online_only = true
+divine_display_threshold = 1.0 # 1 div 이상이면 div로 표시, 미만이면 ex
+
+# -----------------------------------------------------------------------------
+# 재화 시세 (poe.ninja Economy API — 공식 문서: https://poe.ninja/docs/api)
+# -----------------------------------------------------------------------------
+[economy]
+provider = "poe.ninja"
+base_url = "https://poe.ninja"
+leagues_path = "/poe2/api/economy/leagues"
+overview_path = "/poe2/api/economy/exchange/current/overview?league={league}&type={type}"
+types = "TBD"                  # 1.0 기준 type 목록을 문서/응답으로 확정 후 배열로 교체
+# TBD인 동안 사용. 2026-12-10 Standard 리그 응답으로 확인: Omen 은 "Omens" 가 아니라 "Ritual" 에 들어 있음 ("Omens" 는 0건)
+types_fallback = ["Currency", "Fragments", "Essences", "Ritual", "Runes", "SoulCores", "Expedition", "Delirium", "Breach", "Abyss", "UncutGems"]
+poll_interval_min = 30
+manual_refresh_cooldown_min = 5
+stale_after_min = 120          # 이보다 오래되면 "시세 오래됨" 경고
+history_retention_days = 14
+base_currency = "exalted"
+# poe.ninja가 안 될 때 쓰는 보조 시세: Craft of Exile poec_prices.json (poe.ninja 리그 이름으로 색인)
+fallback_provider = "craftofexile"
+
+# 내부 재화 ID ↔ 외부 ID 매핑 (provisional). trade2 /data/static, poe.ninja 응답으로 1.0 기준 확정.
+[currency_ids]
+exalted  = { trade = "exalted",  ninja = "exalted" }
+divine   = { trade = "divine",   ninja = "divine" }
+chaos    = { trade = "chaos",    ninja = "chaos" }
+regal    = { trade = "regal",    ninja = "regal" }
+alch     = { trade = "alch",     ninja = "alch" }
+annul    = { trade = "annul",    ninja = "annul" }
+transmute = { trade = "transmute", ninja = "transmute" }
+aug      = { trade = "aug",      ninja = "aug" }
+vaal     = { trade = "vaal",     ninja = "vaal" }
+
+# -----------------------------------------------------------------------------
+# 정적 게임 데이터 (아이템 DB, 모드 풀, 번역 사전)
+# -----------------------------------------------------------------------------
+[gamedata]
+data_dir = "data/poe2-1.0"
+languages = ["en", "ko"]
+ee2_repo = "Kvan7/Exiled-Exchange-2"
+ee2_ref = "TBD"                # 1.0 대응이 들어간 EE2 커밋 SHA 또는 태그로 고정
+ee2_data_path = "renderer/public/data/{lang}"   # items.ndjson, stats.ndjson, client_strings.js
+mod_weights_source = "craftofexile"   # craftofexile | poe2db | game-extract (docs/PLANNING.md §3.2)
+# 모드 데이터에서 최소 레벨을 못 구했을 때만 쓰는 "최상위 티어 가능 ilvl" 대체값
+max_tier_ilvl_fallback = 82
+
+# -----------------------------------------------------------------------------
+# 분석 (룰 엔진)
+# -----------------------------------------------------------------------------
+[analysis]
+profiles_dir = "rules/profiles/poe2-1.0"     # starter.yaml, mid.yaml, end.yaml
+meta_bases_file = "meta/bases.poe2-1.0.json"            # poe.ninja 빌드 집계로 자동 생성 (§3.4)
+meta_bases_override_file = "meta/bases.override.poe2-1.0.yaml"   # 자동 결과를 고칠 때만
+grade_thresholds = { S = 85, A = 70, B = 50 }
+tier1_is_best = true           # EE2 기준. 1.0 클라이언트 표기로 재확인
+
+# -----------------------------------------------------------------------------
+# 강화 가이드
+# -----------------------------------------------------------------------------
+[craft]
+methods_file = "craft/methods.poe2-1.0.json"
+sim_iterations = 20000
+target_price_percentile = 0.25
+budget_cap_div = { starter = 1, mid = 10, end = 200 }   # 단계별 추천 경로 예산 상한
+
+# 1.0 패치 노트에 따라 켜고 끈다 (provisional: features)
+[features]
+craft_essence = true
+craft_omen = true
+craft_greater_perfect_orbs = true
+craft_fracture = true
+craft_desecration = true
+craft_vaal = true
+
+# -----------------------------------------------------------------------------
+# 외부 데이터 수집 — Craft of Exile (모드 풀·티어·가중치, docs/PLANNING.md §3.3)
+# 파일 내용은 "poecd={...}" 같은 JS 변수 대입 형태 → 첫 "=" 앞을 잘라내고 JSON 파싱
+# -----------------------------------------------------------------------------
+[craftofexile]
+enabled = true
+base_url = "https://www.craftofexile.com"
+page_path = "/?game=poe2"                      # 여기서 각 파일의 ?v= 버전 값을 읽어 바뀌었을 때만 다시 받음
+check_interval_hours = 24
+cache_dir = "coe"                              # %APPDATA%/po2nforce/coe/
+# 1.0 데이터가 반영됐는지 판단할 리그 이름 (poec_common.json leagues[].name). 반영 전엔 "데이터 이전 시즌" 경고
+expected_league = "TBD"
+
+[craftofexile.files]                            # 키 = 저장 이름, path = 경로, var = 잘라낼 변수 이름
+data    = { path = "/json/poe2/main/poec_data.json",       var = "poecd" }
+common  = { path = "/json/poe2/poec_common.json",          var = "poecc" }
+prices  = { path = "/json/poe2/prices/poec_prices.json",   var = "poecp" }
+lang_en = { path = "/json/poe2/lang/poec_lang.us.json",    var = "poecl" }
+lang_ko = { path = "/json/poe2/lang/poec_lang.kr.json",    var = "poecl" }
+
+# -----------------------------------------------------------------------------
+# 외부 데이터 수집 — poe.ninja 빌드 (고레벨 유저 베이스 사용률, docs/PLANNING.md §3.4)
+# 내부 API라 예고 없이 바뀔 수 있음 → 경로는 모두 여기서 관리 (provisional: ninja_builds.paths)
+# 빌드/캐릭터 API는 Cloudflare 보안 확인이 있어 ego-lite 브라우저로 수집
+# -----------------------------------------------------------------------------
+[ninja_builds]
+enabled = true
+base_url = "https://poe.ninja"
+league_url = "TBD"                 # 1.0 리그의 URL 이름. TBD면 index-state의 buildLeagues에서 league.display_name으로 자동 선택
+collector = "ego-lite"             # ego-lite | webview2
+ego_browser_command = "ego-browser"
+collector_script = "tools/collectors/ninja-builds.mjs"
+refresh_hours = 24
+max_characters = 200               # 레벨 순 상위 N명
+min_level = 90
+request_delay_ms = 1500            # 캐릭터 요청 사이 간격
+min_sample_for_confidence = 200    # 이보다 적으면 "표본 적음" 표시
+cache_dir = "ninja"                # %APPDATA%/po2nforce/ninja/<season>/
+grade_rule = { s_top_n = 3, s_min_pct = 10.0, a_min_pct = 3.0 }
+
+[ninja_builds.paths]
+index_state = "/poe2/api/data/index-state"                 # 보안 확인 없음
+build_index_state = "/poe2/api/data/build-index-state"     # 보안 확인 없음
+builds_page = "/poe2/builds/{league_url}"                  # ego-lite로 열어 보안 확인 통과 + {version} 획득
+search = "/api/protected/poe2/builds/{version}/search?overview={league_url}"          # protobuf
+dictionary = "/api/lookup/poe2/builds/dictionary/{hash}"                              # NDIC 바이너리
+character = "/api/protected/characters/poe2/builds/{version}/character?account={account}&name={name}&overview={league_url}&timeMachine="   # JSON
+version_pattern = "/api/protected/poe2/builds/([0-9a-f]{64})/search"                  # 페이지 리소스 목록에서 {version} 추출
+
+# -----------------------------------------------------------------------------
+# LLM — Antigravity CLI ACP (로컬 Google 로그인 사용, API 키 없음, docs/PLANNING.md §7)
+# 2026-12-10 확인: agy 1.5.25 / ACP 서버 1.5.28
+# -----------------------------------------------------------------------------
+[llm]
+enabled = true
+provider = "acp"
+command = "agy"
+args = ["acp", "--disable-telemetry", "--sandbox"]   # 2026-12-10 테스트는 플래그 없이 함. 두 플래그는 agy help acp에 있으나 ACP 동작은 미검증
+sandbox_dir = "llm-sandbox"            # %APPDATA%/po2nforce/llm-sandbox (빈 작업 폴더)
+model = "gemini-4-hydrogen-low"        # 빠른 기본 해설
+model_deep = "gemini-4-hydrogen-medium"   # 강화 경로 해설 등 긴 분석
+allowed_models = [
+  "gemini-4-hydrogen-low", "gemini-4-hydrogen-medium", "gemini-4-hydrogen-high", "gemini-4-hydrogen-xhigh",
+  "gemini-4-carbon-low", "gemini-4-carbon-medium",
+]
+session_strategy = "prewarm_per_request"   # 요청마다 새 세션, 다음 세션을 미리 만들어 둠
+permission_policy = "deny_all"             # session/request_permission은 항상 거절
+timeout_ms = 10000
+json_retry = 1                             # 응답 JSON 검증 실패 시 재요청 횟수
+daily_call_limit = 300
+cache_ttl_hours = 24
+login_hint = "agy acp --login"
